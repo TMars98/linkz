@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>linkz — URL shortener</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f7f7f9; margin: 0; }
+    .container { max-width: 560px; margin: 12vh auto; padding: 2rem; background: #fff;
+      border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.06); }
+    h1 { margin: 0 0 .25rem; }
+    p.sub { color: #555; margin-top: 0; }
+    form { display: flex; gap: .5rem; margin-top: 1.25rem; }
+    input[type=url] { flex: 1; padding: .7rem .8rem; font-size: 1rem;
+      border: 1px solid #ccc; border-radius: 8px; }
+    button { padding: .7rem 1.1rem; font-size: 1rem; border: 0; border-radius: 8px;
+      background: #3b5bdb; color: #fff; cursor: pointer; }
+    button:hover { background: #364fc7; }
+    .error { color: #c92a2a; background: #fff0f0; border: 1px solid #ffc9c9;
+      padding: .6rem .8rem; border-radius: 8px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>linkz</h1>
+    <p class="sub">Paste a long URL and get a short link.</p>
+    {% if error %}
+    <p class="error" data-testid="error-message">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="/shorten" data-testid="shorten-form">
+      <input type="url" name="long_url" placeholder="https://example.com/very/long/path"
+             value="{{ value or '' }}" required data-testid="long-url-input">
+      <button type="submit" data-testid="shorten-submit">Shorten</button>
+    </form>
+  </main>
+</body>
+</html>

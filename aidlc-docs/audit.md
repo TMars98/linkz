@@ -104,3 +104,11 @@
 **Context**: CONSTRUCTION - Build and Test complete (awaiting approval)
 
 ---
+
+## Build and Test — Approval & Workflow Completion
+**Timestamp**: 2026-06-17T00:00:00Z
+**User Input**: "lets know out the housekeeping items" (approving closeout of the workflow and removal of the vendored framework clone)
+**AI Response**: "Build and Test approved. Operations phase is a placeholder with no further automated stages, so the AI-DLC workflow is COMPLETE. Marked state as DONE. Housekeeping: removed the git-ignored aidlc-workflows/ upstream clone and a stray links.db from the project root (AI-DLC now installed globally at ~/.claude, so the local clone is no longer needed)."
+**Context**: CONSTRUCTION - Build and Test approved → Workflow COMPLETE
+
+---
